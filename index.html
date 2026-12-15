@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Student Profile</title>
+    <style>
+        main{display:grid;grid-template-columns: 1fr 1.5fr;grid-template-areas:"about me" "about education" "about media" "about registration";gap:20px;padding:20px}
+        /*section{border:1px solid #777;padding:15px}*/
+        main>section:nth-of-type(1){grid-area:about}
+        main>section:nth-of-type(2){grid-area: education;}
+        main>section:nth-of-type(3){grid area:media;}
+        main>section:nth-of-type(4){grid area:registration}
+        main>hr{display:none;}
+        main>sectiion{padding:20px;border:1px solid #777;border-radius:10px;}
+        @media(max-width:600px)main{grid-template-columns: 1fr;grid-template-areas:"about" "education" "media" "registration"}
+
+        main>section{ padding:20px;border:1px solid #263b5a;border-radius:12px;background-color:#ffffff;box-shadow:0px 12px rgba(0,0,0,0.8); }
+        body{background-color: #eaf0f8;color:#172b4d; font-family: aerial,sans-serif;margin:0}
+        h1,h2,h3{color:#1673c9}
+
+        header{text-align: center}
+
+    </style>
+
+     
+
+     <script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    
+    console.log("Welcome to Joshua's Profile Website!");
+
+    
+
+    const date = new Date();
+    const dateDisplay = document.createElement("p");
+
+    dateDisplay.textContent =
+        "Today's Date: " + date.toDateString();
+
+    document.querySelector("header").appendChild(dateDisplay);
+
+
+
+    const button = document.createElement("button");
+
+    button.textContent = "Click Me";
+
+    document.querySelector("header").appendChild(button);
+
+
+
+    button.addEventListener("click", function() {
+        const heading = document.querySelector("header h1");
+
+        heading.textContent = "WELCOME TO JOSHUA'S WORLD!";
+
+        button.textContent = "Welcome Activated!";
+    });
+
+    
+
+    const links = document.querySelectorAll("nav a");
+
+    links.forEach(function(link) {
+        link.addEventListener("click", function() {
+            console.log("you opened: " + link.textContent);
+        });
+    });
+
+});
+</script>
+
+        
+</head>
+
+<body>
+
+    <!-- Page Header -->
+    <header>
+        <h1>MY STUDENT PROFILE</h1>
+        <p>Welcome to my personal webpage</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#about">About Me</a> |
+        <a href="#education">Education</a> |
+        <a href="#media">Multimedia</a> |
+        <a href="#registration">Registration</a>
+    </nav>
+
+    <hr>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- First Section -->
+        <section id="about">
+            <h2>About Me</h2>
+
+            <div>
+                <img src="pp.jpeg"
+                     alt="Student Profile Photo"
+                     width="200">
+
+                <p>Hello! My name is Joshua.</p>
+                <p>I am a student and a boxer.</p>
+                <p>I am interested in technology, cybersecurity
+                   and sports.</p>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Second Section -->
+        <section id="education">
+            <h2>Academic Background</h2>
+
+            <div>
+                <p>I am currently pursuing my education.</p>
+
+                <p>My future career goals are to become a
+                   cybersecurity professional and a
+                   professional boxer.</p>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Multimedia Section -->
+        <section id="media">
+            <h2>My Multimedia</h2>
+
+            <h3>My Profile Photograph</h3>
+            <img src="pp.jpeg"
+                 alt="My Photograph"
+                 width="200">
+
+            <h3>Audio File</h3>
+            <audio controls>
+                <source src="wk.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+
+            <h3>Video File</h3>
+            <video width="400" controls>
+                <source src="jj.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+
+        </section>
+
+        <hr>
+
+        <!-- Student Registration Form -->
+        <section id="registration">
+            <h2>Student Registration Form</h2>
+
+            <form action="#" method="post">
+
+                <label for="fullname">Full Name:</label><br>
+                <input type="text" id="fullname"
+                       name="fullname"
+                       placeholder="Enter your full name"
+                       required>
+                <br><br>
+
+                <label for="email">Email Address:</label><br>
+                <input type="email" id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       required>
+                <br><br>
+
+                <label for="password">Password:</label><br>
+                <input type="password" id="password"
+                       name="password"
+                       placeholder="Enter password"
+                       required>
+                <br><br>
+
+                <label>Gender:</label><br>
+
+                <input type="radio" id="male"
+                       name="gender" value="Male">
+                <label for="male">Male</label>
+
+                <input type="radio" id="female"
+                       name="gender" value="Female">
+                <label for="female">Female</label>
+
+                <br><br>
+
+                <label for="course">Course of Study:</label><br>
+
+                <select id="course" name="course">
+                    <option value="">Select your course</option>
+                    <option value="ICT">ICT</option>
+                    <option value="Computer Science">
+                        Computer Science
+                    </option>
+                    <option value="Cybersecurity">
+                        Cybersecurity
+                    </option>
+                    <option value="Engineering">
+                        Engineering
+                    </option>
+                    <option value="Business">
+                        Business Studies
+                    </option>
+                </select>
+
+                <br><br>
+
+                <input type="submit" value="Register">
+                <input type="reset" value="Clear">
+
+            </form>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <!-- Footer -->
+    <footer        <p>Copyright &copy; 2026 My Student Profile</p>
+        <p>Contact: student@example.com</p>
+        <h3>Contact Me</h3>
+        <a href="https://wa.me/256762261180"target="_blank"><img src="dd.jpeg" alt="whatsapp" width="30"></a>
+        
+        <h4>Call Me</h4>
+        <a href=tell:+256762261180>call me</a>
+        <h5>Instagram</h5>
+        <a href="https://www.instagram.com/joshuavinicius/"target="_blank"><img src="do.jpeg" width="30"></a>
+
+    </footer>
+
+</body>
+</html>
